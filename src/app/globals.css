@@ -1,0 +1,26 @@
+:root { color-scheme: light; --ink: #1c3029; --muted: #68776f; --accent: #406653; --line: #d9e0d7; }
+* { box-sizing: border-box; }
+body { margin: 0; background: #f5f5ef; color: var(--ink); font-family: Arial, "Noto Sans JP", sans-serif; -webkit-font-smoothing: antialiased; }
+main { max-width: 1080px; padding: 0 48px; margin: 0 auto; }
+header { padding: 36px 0; display: flex; align-items: center; justify-content: space-between; border-bottom: 1px solid var(--line); }
+.wordmark { color: var(--ink); text-decoration: none; font-size: 26px; font-weight: 750; letter-spacing: -.8px; }
+.wordmark span { font-weight: 400; margin-left: 4px; color: var(--accent); }
+.badge { border: 1px solid #becdbf; border-radius: 100px; padding: 7px 12px; color: var(--accent); font-size: 11px; letter-spacing: .07em; }
+.hero { padding: 88px 0 82px; }
+.eyebrow { color: var(--accent); font-size: 11px; font-weight: 700; letter-spacing: .16em; margin: 0 0 28px; }
+h1 { font-size: clamp(36px, 5.2vw, 60px); line-height: 1.4; letter-spacing: -.04em; font-weight: 600; margin: 0; }
+.lead { color: var(--muted); line-height: 1.9; font-size: 16px; margin: 28px 0 32px; }
+nav { display: flex; flex-wrap: wrap; align-items: center; gap: 24px; }
+nav a { text-decoration: none; font-size: 13px; }
+.primary { background: var(--ink); color: #fff; padding: 15px 20px; border-radius: 5px; }
+.secondary { color: var(--ink); padding: 15px 0; }
+a:focus-visible { outline: 3px solid #698b7e; outline-offset: 4px; }
+.features { display: grid; grid-template-columns: repeat(3, 1fr); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+article { padding: 30px 26px 32px 0; }
+article + article { padding-left: 30px; border-left: 1px solid var(--line); }
+.step { color: var(--accent); font-size: 11px; }
+h2 { margin: 17px 0 12px; font-size: 19px; font-weight: 500; }
+article p { color: var(--muted); line-height: 1.8; font-size: 13px; margin: 0; }
+footer { padding: 26px 0; color: var(--muted); display: flex; justify-content: space-between; gap: 20px; font-size: 10px; line-height: 1.7; }
+footer p { margin: 0; }
+@media (max-width: 640px) { main { padding: 0 24px; } header { padding: 24px 0; } .hero { padding: 60px 0; } .features { grid-template-columns: 1fr; } article + article { border-left: 0; border-top: 1px solid var(--line); padding-left: 0; } article { padding: 26px 0; } footer { flex-direction: column; gap: 10px; } }
