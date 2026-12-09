@@ -51,6 +51,28 @@ npm run credentials -- alice bob
 
 VercelのDeployment ProtectionがAPI到達を妨げる場合は、まず403やログインHTMLの原因を確認する。本番ホストとBearer認証の組み合わせで到達できる設定を検討し、トークンをURLへ埋め込む回避策は使わない。既存のセキュリティ設定を無断で弱めない。
 
+### 架空の2アカウントによるHTTPS試験
+
+DB接続後、実際のMuseを接続する前に `scripts/live-smoke.ts` で中継単体を検証できる。Node.js 24で実行し、stateはリポジトリ外の絶対パスへ置く。stateの親はまだ存在しない固有のディレクトリ、そのさらに上は既存のディレクトリを指定する。
+
+```bash
+node --import tsx scripts/live-smoke.ts prepare /tmp/muse-relay-smoke-001/state.json
+```
+
+この例のディレクトリは0700、stateは0600で作成される。標準出力の `bootstrap` 配列だけを既存の `RELAY_BOOTSTRAP_JSON` 配列へ追加し、新しく配備する。既存アカウント設定を上書きしない。raw tokenを含むstateは、会話・Git・Vercel環境変数へ渡さない。中断後にも続行する場合は、`/tmp` より長く保持されるリポジトリ外の私有ディレクトリを使う。
+
+本番originを指定して実行する。
+
+```bash
+node --import tsx scripts/live-smoke.ts run https://YOUR-DEPLOYMENT.vercel.app /tmp/muse-relay-smoke-001/state.json
+```
+
+試験はペアリング、依頼、`waiting_user`、再開、古いleaseの返信拒否、新しいleaseでの返信、同一操作の再送、両受信箱の処理完了を確認する。試験の本文は架空の候補だけ。送信前にoperationとpayloadをstateへ永続化し、HTTPは15秒timeout・redirect禁止で実行する。
+
+成功・失敗のどちらでも関係解除と両トークンの失効を試み、APIが返す401を確認する。後片付けを証明できたときだけraw stateを削除する。途中で中断したstateを再び `run` すると、試験を重複作成せず後片付けだけを行う。失効を確認できなかった場合はstateを保管し、接続を復旧して後片付けを再実行する。
+
+試験後もDBには失効状態と架空メッセージが残る。bootstrapから試験用hashを取り除く場合も、実アカウントの設定は保持する。この試験はMuseコネクタ、hook、本人承認の確認を含まない。
+
 ## 接続プールと初期化
 
 `pg.Pool`はwarm instanceごとに最大3接続。Vercel上では`attachDatabasePool`を使ってidle接続を管理する。初期化は初回リクエストで実行し、DB上のadvisory lockで重複DDLを防ぐ。初期化失敗は503、次回リクエストで再試行する。build時にDB接続は行わない。

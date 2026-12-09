@@ -64,7 +64,7 @@ npm run build
 
 通常のStoreテストはPGliteのPostgreSQLエンジンでSQL・状態遷移を検証する。ネットワーク越しの複数接続・競合は実PostgreSQLのテストで確認する。`RELAY_TEST_POSTGRES_URL`未設定時、この試験だけ明示的にskipになる。[PostgreSQL試験](docs/POSTGRES_TESTS.md)を参照。
 
-初回の実行結果と未確認事項は[ローカル検証結果](docs/VERIFICATION.md)に記録している。
+実行結果と未確認事項は[検証結果](docs/VERIFICATION.md)に記録している。配備後には[架空の2アカウントによるHTTPS試験](docs/DEPLOY_VERCEL.md#架空の2アカウントによるhttps試験)も実行できる。
 
 ## Vercelへ配置
 
@@ -105,4 +105,5 @@ npm run build
 | `src/lib/db.ts` | `pg`接続プール、トランザクション |
 | `src/lib/runtime.ts` | 遅延初期化と設定 |
 | `scripts/prepare-credentials.ts` | 資格情報の初回生成 |
+| `scripts/live-smoke.ts` | 架空の2アカウントでのHTTPS往復と失効確認 |
 | `.github/workflows/ci.yml` | 型・PGlite・実PostgreSQL・ビルド |

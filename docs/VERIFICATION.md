@@ -1,6 +1,22 @@
 # 検証結果
 
-この記録はTypeScript実装のローカル検証。Museから受領した先行localhost実験の成功とは区別する。
+この記録はTypeScript実装のローカル・CI・配備検証。Museから受領した先行localhost実験の成功とは区別する。
+
+## Vercel初回配備（2026-12-10 JST）
+
+commit `4806d6c0dd93cf85691d71ad9cf8e220a41d4d60` をGitHubからProductionへ配備し、Vercelの状態が **READY**、ビルドログが `Deployment completed` であることを確認した。
+
+- Next.js、Node.js 24.x、`npm ci`、`npm run build`。関数リージョンはSingapore（`sin1`）。
+- [配備の詳細](https://vercel.com/moksha-studio-llcs-projects/muse-relay/FF3tjyswrMEMPr4evcDYRZjKmZ8K)
+- [本番URL](https://muse-relay-chi.vercel.app)
+
+登録済みProductionドメインで、共有リンクやbypassを使わず、匿名HTTPS GETによる `/health` 200、`/openapi.json` 200、`/v1/me` 401（アプリのBearer不足エラー）を確認した。自動生成されたteam aliasはVercel認証へ302を返すため、コネクタには上記本番URLを使う。Deployment Protectionの設定変更はしていない。
+
+この時点ではDBとアカウントbootstrapは未設定。認証付きのAPI往復は未検証。READYと匿名HTTP確認だけでは、Muse間通信の稼働完了を表さない。
+
+`RELAY_PUBLIC_URL` はProductionの環境変数へ設定済み。環境変数は次の配備から反映される。
+
+架空の2アカウントでHTTPS往復と後片付けを行う `scripts/live-smoke.ts` を追加した。資格情報の準備・入力拒否・当該ファイルの型チェックはローカルで成功した。実HTTPSへの試験はまだ実行していない。
 
 ## GitHub Actionsでの追加検証（2026-12-10 JST）
 
