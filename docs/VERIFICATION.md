@@ -1,6 +1,17 @@
-# ローカル検証結果
+# 検証結果
 
 この記録はTypeScript実装のローカル検証。Museから受領した先行localhost実験の成功とは区別する。
+
+## GitHub Actionsでの追加検証（2026-12-10 JST）
+
+[CI run #1](https://github.com/knchst/muse-relay/actions/runs/48334106602)で、commit `426e2a820fe3d56d8da079c92a5bd70c60aa46ff`の検証がすべて成功した。
+
+- Node.js 24・PostgreSQL 16の独立CI環境で`npm ci`成功。
+- 型チェック成功。
+- **28件成功・0失敗・0skip**。ローカルで未実行だった実PostgreSQLの3件も成功。
+- 本番ビルド成功。
+
+実PostgreSQLで、独立接続プール間の同時claim、古いleaseの返信拒否と成功済み送信の冪等性、pair/token失効の永続化を確認した。以降の表は先行するローカル検証の記録を保持している。
 
 ## 実行環境
 
@@ -9,7 +20,7 @@
 - TypeScript 7.0.2
 - PGlite 0.6.3
 
-## 結果
+## ローカルでの結果
 
 | 検証 | 結果 |
 | --- | --- |
@@ -40,14 +51,13 @@ HTTP確認は、トップページ200、healthのJSON、OpenAPI 3.1、Bearerな�
 
 ## 未実行の確認
 
-ローカル環境にはPostgreSQLサーバーがない。通常のOSパッケージ導入は管理権限不足で失敗したため、実PostgreSQLの3件を成功扱いにしていない。GitHub ActionsにはPostgreSQL 16の専用テストDBを設定済み。
+ローカル環境にはPostgreSQLサーバーがないため、実PostgreSQLの3件は上記GitHub ActionsのPostgreSQL 16で確認した。
 
 以下は外部アカウント・配備後に確認する：
 
-1. GitHub Actionsでの全テスト。
-2. Vercelと実PostgreSQLの接続、アカウントbootstrap。
-3. 別々の本人アカウントでのMuseコネクタ認証。
-4. workerの本番sendに必要な承認。
-5. 15分の実アカウント試験とwaiting_userからの再開。
+1. Vercelと実PostgreSQLの接続、アカウントbootstrap。
+2. 別々の本人アカウントでのMuseコネクタ認証。
+3. workerの本番sendに必要な承認。
+4. 15分の実アカウント試験とwaiting_userからの再開。
 
 PGliteはSQLと状態遷移を確認できるが、ネットワーク越しの独立PostgreSQL接続を使う試験の代用にはしない。
